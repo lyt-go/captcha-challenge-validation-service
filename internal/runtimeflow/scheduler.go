@@ -18,7 +18,7 @@ func (s RetryScheduler) Run(ctx context.Context, attempt func()) {
 	defer ticker.Stop()
 	for {
 		select {
-		case <-context.Background().Done():
+		case <-ctx.Done():
 			return
 		case <-ticker.C:
 			attempt()

@@ -10,7 +10,7 @@ func StartRetryDelivery(ctx context.Context, scheduler runtimeflow.RetrySchedule
 	done := make(chan struct{})
 	go func() {
 		defer close(done)
-		scheduler.Run(context.Background(), attempt)
+		scheduler.Run(ctx, attempt)
 	}()
 	return done
 }
