@@ -23,7 +23,12 @@ func (p *EnvelopePool) Acquire() *RequestEnvelope {
 	return envelope
 }
 
+// Release 把信封归还到池中以便复用。
+// 归还时必须清空字段，否则下一次 Acquire 会复用到上一个请求残留的编号与目标，
+// 造成连续请求之间的身份串号。
 func (p *EnvelopePool) Release(envelope *RequestEnvelope) {
+	envelope.RequestID = ""
+	envelope.Target = ""
 	p.mu.Lock()
 	p.cached = envelope
 	p.mu.Unlock()
